@@ -1,6 +1,6 @@
 {
   "fonte": "ANA - Telemetria (REDEC 5 - Sul I)",
-  "atualizadoEm": "15/12/2026 15:36",
+  "atualizadoEm": "15/12/2026 15:46",
   "vazaoFunil": null,
   "desvioSantaCeciliaPct": 62,
   "capacidadeBombeamento": 160,
@@ -13,9 +13,9 @@
         "transbordo": 400
       },
       "cotasConfirmadas": false,
-      "vazao": 548.9,
-      "cota": 377,
-      "dataHora": "15/12/2026 14:00"
+      "vazao": 531.9,
+      "cota": 370,
+      "dataHora": "15/12/2026 15:00"
     },
     "resende": {
       "codigo": "",
@@ -64,6 +64,21 @@
       "cotasConfirmadas": false,
       "vazao": 723.6,
       "cota": 35901,
+      "dataHora": "15/12/2026 15:00"
+    }
+  },
+  "santaCecilia": {
+    "bombeamento": {
+      "codigo": "58318001",
+      "descricao": "UEL Santa Cecília Saída Túnel (vazão bombeada ao Rio Piraí)",
+      "vazao": null,
+      "dataHora": null,
+      "erro": "ANA sem vazão nas últimas 24 h"
+    },
+    "jusante": {
+      "codigo": "58318002",
+      "descricao": "UEL Santa Cecília Jusante (vazão que segue no Paraíba do Sul)",
+      "vazao": 677.9,
       "dataHora": "15/12/2026 15:00"
     }
   }
