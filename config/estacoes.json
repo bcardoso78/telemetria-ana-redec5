@@ -1,0 +1,12 @@
+{
+  "_leia_me": "Preencha 'codigo' com o código da estação TELEMÉTRICA da ANA (8 dígitos) e substitua as cotas pelas oficiais da régua. Quando conferir as cotas, mude cotasConfirmadas para true. Estação com codigo vazio é ignorada pelo coletor.",
+  "desvioSantaCeciliaPct": 62,
+  "capacidadeBombeamento": 160,
+  "estacoes": {
+    "itatiaia":     { "codigo": "", "cotasRef": { "atencao": 260, "alerta": 330, "transbordo": 400 }, "cotasConfirmadas": false },
+    "resende":      { "codigo": "", "cotasRef": { "atencao": 320, "alerta": 400, "transbordo": 480 }, "cotasConfirmadas": false },
+    "barramansa":   { "codigo": "", "cotasRef": { "atencao": 350, "alerta": 430, "transbordo": 510 }, "cotasConfirmadas": false },
+    "voltaredonda": { "codigo": "", "cotasRef": { "atencao": 380, "alerta": 460, "transbordo": 540 }, "cotasConfirmadas": false },
+    "barradopirai": { "codigo": "", "cotasRef": { "atencao": 410, "alerta": 490, "transbordo": 570 }, "cotasConfirmadas": false }
+  }
+}
