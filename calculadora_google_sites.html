@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Propagação de Vazão — Rio Paraíba do Sul | SEDEC-RJ</title>
+<meta name="claude:search" content="Calculadora de propagação de cheia ao longo de um rio, da usina a montante até os municípios a jusante. A pessoa informa a vazão defluente e vê, em tabela, o horário estimado de chegada, a vazão e o estágio de alerta de cada cidade. Painel escuro com cartões de indicadores, bifurcação hidráulica ajustável e exportação de resumo para mensagem.">
+
+<style>
+:root{
+  --bg:#0b1324;--card:#111a2e;--card2:#0d1526;--line:#22304a;--txt:#e8eef7;--mut:#94a3b8;--dim:#64748b;
+  --azul:#3b82f6;--ciano:#22d3ee;--laranja:#f97316;
+  --ok:#34d399;--atn:#fbbf24;--alr:#fb923c;--emg:#f43f5e;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;line-height:1.45}
+header{background:linear-gradient(90deg,#0f172a,#172554,#0f172a);border-bottom:2px solid var(--laranja);padding:12px 16px}
+.wrap{max-width:1180px;margin:0 auto}
+.hdr{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:6px;background:rgba(249,115,22,.15);color:#fdba74;border:1px solid rgba(249,115,22,.4)}
+h1{font-size:17px;margin:4px 0 0;font-weight:800}
+h2,h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0;font-weight:800;color:#cbd5e1}
+main{padding:16px;display:grid;gap:16px}
+.grid{display:grid;gap:16px}
+@media(min-width:960px){.g-7-5{grid-template-columns:7fr 5fr}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}.g2{grid-template-columns:1fr 1fr}}
+@media(min-width:600px) and (max-width:959px){.g4,.g5{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.mut{color:var(--mut)}.dim{color:var(--dim)}.mono{font-family:var(--mono)}
+.small{font-size:12px}.xs{font-size:11px}
+label{display:block;font-size:12px;font-weight:600;color:#cbd5e1;margin-bottom:4px}
+input,select,textarea{width:100%;background:var(--card2);border:1px solid #334155;border-radius:10px;color:var(--txt);padding:8px 10px;font-size:14px;outline:none;font-family:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--azul)}
+input.big{font-family:var(--mono);font-size:20px;font-weight:800}
+button{cursor:pointer;border:1px solid transparent;border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px;color:#fff;background:#1e293b;font-family:inherit}
+button:hover{filter:brightness(1.15)}
+.b-azul{background:#2563eb}.b-verde{background:#059669}.b-ciano{background:#0891b2}.b-cinza{background:#1e293b;border-color:#334155;color:#cbd5e1}
+.tabs{display:inline-flex;flex-wrap:wrap;gap:2px;background:var(--card2);padding:4px;border-radius:12px;border:1px solid var(--line)}
+.tabs button{background:transparent;color:var(--mut);padding:6px 10px;font-size:12px}
+.tabs button.on{background:#2563eb;color:#fff}
+.hidden{display:none!important}
+.f2{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:600px){.f2{grid-template-columns:1fr 1fr}}
+.cen{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cen button{padding:8px 0;font-family:var(--mono)}
+.kpi .v{font-family:var(--mono);font-size:24px;font-weight:800}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:800;border:1px solid}
+.s0{color:var(--ok);border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.12)}
+.s1{color:var(--atn);border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.12)}
+.s2{color:var(--alr);border-color:rgba(251,146,60,.5);background:rgba(251,146,60,.13)}
+.s3{color:#fda4af;border-color:rgba(244,63,94,.55);background:rgba(244,63,94,.15)}
+.sx{color:var(--dim);border-color:#334155;background:transparent}
+.t0{color:var(--ok)}.t1{color:var(--atn)}.t2{color:var(--alr)}.t3{color:#fda4af}
+.bar{height:10px;border-radius:999px;overflow:hidden;display:flex;background:#1e293b}
+.bar div{transition:width .2s}
+.aviso{border-radius:10px;padding:10px 12px;font-size:12.5px;border:1px solid}
+.av-a{background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.4);color:#fde68a}
+.av-r{background:rgba(244,63,94,.12);border-color:rgba(244,63,94,.55);color:#fecdd3}
+.av-o{background:rgba(251,146,60,.1);border-color:rgba(251,146,60,.5);color:#fed7aa}
+.av-c{background:rgba(34,211,238,.07);border-color:rgba(34,211,238,.35);color:#a5f3fc}
+table{width:100%;border-collapse:collapse}
+th{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);text-align:left;padding:10px;background:var(--card2);border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid #1b2740;vertical-align:top}
+td.r,th.r{text-align:right}
+.tblwrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+.bif td{background:linear-gradient(90deg,rgba(8,51,68,.8),rgba(15,23,42,.6));border-top:2px solid rgba(34,211,238,.5);border-bottom:2px solid rgba(34,211,238,.5)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.est{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:6px}
+.est input{padding:5px 7px;font-family:var(--mono);font-size:13px;font-weight:700}
+.drop{border:2px dashed #334155;border-radius:12px;padding:14px;text-align:center;cursor:pointer}
+.drop:hover{border-color:var(--laranja)}
+kbd{font-family:var(--mono);background:#1e293b;border:1px solid #475569;border-radius:4px;padding:1px 5px;color:#fdba74}
+.proc{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.proc b{display:block;margin-bottom:4px}
+#toast{position:fixed;right:14px;bottom:14px;display:grid;gap:6px;z-index:50}
+#toast div{background:#0f172a;border:1px solid var(--azul);border-radius:10px;padding:9px 12px;font-size:12px;max-width:300px}
+#caixaCopia{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}
+#caixaCopia .card{max-width:640px;width:100%}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hdr">
+    <div>
+      <span class="tag">SEDEC-RJ • REDEC 5 - Sul I</span>
+      <h1>Calculadora de Propagação de Vazão e Cota — Rio Paraíba do Sul</h1>
+    </div>
+    <button class="b-verde" onclick="copiarWhatsApp()">Copiar p/ WhatsApp</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div id="avisoDados" class="aviso av-a hidden"></div>
+
+  <div class="grid g-7-5">
+    <!-- ENTRADA -->
+    <section class="card">
+      <div class="row" style="margin-bottom:12px">
+        <h2>Entrada de dados</h2>
+        <div class="tabs">
+          <button id="tab-manual" class="on" onclick="aba('manual')">1. Manual</button>
+          <button id="tab-ana" onclick="aba('ana')">2. ANA (GitHub)</button>
+          <button id="tab-texto" onclick="aba('texto')">3. Colar boletim</button>
+          <button id="tab-imagem" onclick="aba('imagem')">4. Print / OCR</button>
+        </div>
+      </div>
+
+      <div id="p-manual" style="display:grid;gap:12px">
+        <div class="f2">
+          <div>
+            <label for="vazaoFunil">Vazão defluente UHE Funil (m³/s)</label>
+            <input type="number" id="vazaoFunil" class="big" value="650" min="0" step="1" oninput="recalcular()">
+          </div>
+          <div>
+            <label>Data e hora do boletim</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+              <input type="date" id="dataBoletim" onchange="recalcular()">
+              <input type="time" id="horaBoletim" onchange="recalcular()">
+            </div>
+          </div>
+        </div>
+        <div class="f2">
+          <div>
+            <label for="fatorAfluentes">Afluentes locais (bacia incremental)</label>
+            <select id="fatorAfluentes" onchange="recalcular()">
+              <option value="0">0% — sem chuva significativa</option>
+              <option value="0.15" selected>+15% — chuva fraca/moderada</option>
+              <option value="0.30">+30% — chuva forte na bacia</option>
+              <option value="0.45">+45% — chuva muito forte / solo saturado</option>
+            </select>
+          </div>
+          <div>
+            <label>Simulação rápida (m³/s)</label>
+            <div class="cen">
+              <button class="s0" onclick="cenario(320,'0')">320</button>
+              <button class="s1" onclick="cenario(650,'0.15')">650</button>
+              <button class="s2" onclick="cenario(980,'0.30')">980</button>
+              <button class="s3" onclick="cenario(1450,'0.45')">1450</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="p-ana" class="hidden" style="display:grid;gap:10px">
+        <div>
+          <label for="urlJson">Link “Raw” do arquivo data/ana_redec5.json no GitHub</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <input type="url" id="urlJson" placeholder="https://raw.githubusercontent.com/USUARIO/REPOSITORIO/main/data/ana_redec5.json" style="flex:1;min-width:220px;font-family:var(--mono);font-size:12px">
+            <button class="b-ciano" onclick="puxarJson()">Puxar ANA</button>
+          </div>
+        </div>
+        <div class="row small" style="background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px">
+          <span><span class="mut">Status:</span> <b id="statusAna">Nenhuma carga externa</b></span>
+          <span style="display:flex;gap:6px">
+            <button class="b-cinza xs" onclick="simularAna()">Simular carga (teste)</button>
+            <button class="b-cinza xs" onclick="limparAna()">Limpar ANA</button>
+          </span>
+        </div>
+        <label class="xs mut" style="display:flex;gap:6px;align-items:center;font-weight:500">
+          <input type="checkbox" id="usarFunilJson" checked style="width:auto"> Usar a vazão Funil do JSON (desmarque para manter a digitada)
+        </label>
+      </div>
+
+      <div id="p-texto" class="hidden" style="display:grid;gap:8px">
+        <textarea id="textoBoletim" rows="4" placeholder="Cole aqui o texto do boletim (ex.: 'UHE Funil – defluência 980 m³/s às 09:30' ou 'turbinada 380 m³/s, vertida 600 m³/s')"></textarea>
+        <div class="row"><span id="resTexto" class="xs mut"></span><button class="b-azul" onclick="lerTexto()">Extrair e calcular</button></div>
+      </div>
+
+      <div id="p-imagem" class="hidden" style="display:grid;gap:8px">
+        <div class="drop" id="zonaDrop" onclick="document.getElementById('arqImg').click()" ondragover="event.preventDefault()" ondrop="soltar(event)">
+          <input type="file" id="arqImg" accept="image/*" class="hidden" onchange="if(this.files[0])ocr(this.files[0])">
+          <div id="promptImg" class="small">Pressione <kbd>Ctrl</kbd>+<kbd>V</kbd> para colar o print, arraste a imagem ou clique para escolher o arquivo</div>
+          <div id="prevImg" class="hidden" style="display:flex;gap:10px;align-items:center;text-align:left" onclick="event.stopPropagation()">
+            <img id="imgPrev" alt="Print" style="width:140px;height:90px;object-fit:contain;background:#000;border-radius:8px;border:1px solid #334155">
+            <div style="flex:1;display:grid;gap:6px">
+              <span id="ocrStatus" class="pill sx">Lendo imagem…</span>
+              <span id="ocrDet" class="xs mut"></span>
+              <div style="display:flex;gap:6px;align-items:center">
+                <input type="number" id="ocrValor" placeholder="Vazão" style="width:110px;font-family:var(--mono);font-weight:700">
+                <button class="b-verde xs" onclick="aplicarOcr()">Aplicar</button>
+                <button class="b-cinza xs" onclick="limparImg()">Limpar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="xs dim">O OCR roda no próprio navegador (Tesseract.js). O valor só é aplicado sozinho quando o texto traz “defluência/defluente” ou “turbinada + vertida”; nos demais casos você confere e clica em Aplicar.</span>
+      </div>
+
+      <div class="row xs mut" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)">
+        <span>Atalho <b>Ctrl+V</b> com imagem funciona em toda a página.</span>
+        <span id="infoVel" class="mono" style="color:#93c5fd"></span>
+      </div>
+    </section>
+
+    <!-- SANTA CECÍLIA -->
+    <section class="card" style="display:grid;gap:10px;align-content:start">
+      <div class="row"><h2 style="color:#67e8f9">Bifurcação Santa Cecília (Barra do Piraí)</h2>
+        <button class="b-cinza xs" onclick="padraoDesvio()">Restaurar padrão</button></div>
+      <p class="small mut" style="margin:0">Quando a telemetria traz o bombeamento medido na saída do túnel, a calculadora usa esse valor. Sem medição, a parcela desviada ao Rio Piraí/Sistema Light é o <b>menor</b> valor entre o percentual de referência e a capacidade máxima de bombeamento. Em cheia, o excedente segue pela calha do Paraíba do Sul.</p>
+      <div class="f2">
+        <div>
+          <label for="pctDesvio">Percentual de referência</label>
+          <div style="display:flex;gap:6px;align-items:center"><input type="number" id="pctDesvio" value="62" min="0" max="100" step="1" oninput="syncPct(this.value)" class="mono"><span class="mono">%</span></div>
+          <input type="range" id="sliderDesvio" value="62" min="0" max="100" step="1" oninput="syncPct(this.value)" style="padding:0;margin-top:6px;accent-color:#22d3ee">
+        </div>
+        <div>
+          <label for="capBomb">Capacidade máx. de bombeamento</label>
+          <div style="display:flex;gap:6px;align-items:center"><input type="number" id="capBomb" value="160" min="0" step="1" oninput="recalcular()" class="mono"><span class="mono xs">m³/s</span></div>
+          <span class="xs dim">160 m³/s (Decreto 68.324/1971). Ajuste se a Light/ONS informar outro valor.</span>
+        </div>
+      </div>
+      <div class="bar"><div id="barPirai" style="background:#06b6d4"></div><div id="barParaiba" style="background:#3b82f6"></div></div>
+      <div class="row mono xs">
+        <span style="color:#67e8f9">Rio Piraí (<span id="pctEfPirai">–</span>%): <b id="vPirai">–</b> m³/s</span>
+        <span style="color:#93c5fd">Paraíba (<span id="pctEfParaiba">–</span>%): <b id="vParaiba">–</b> m³/s</span>
+      </div>
+      <div id="avisoCap" class="aviso av-c hidden"></div>
+      <div id="boxMedSC" class="hidden" style="background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:4px">
+        <label class="small" style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" id="usarBombMedido" checked onchange="recalcular()" style="width:auto"> Usar o desvio medido pela ANA</label>
+        <span class="xs mono" id="txtMedSC"></span>
+      </div>
+    </section>
+  </div>
+
+  <!-- KPIs -->
+  <section class="grid g4">
+    <div class="card kpi" id="kpiOrigem">
+      <div class="row"><span class="xs mut">REGIME UHE FUNIL</span><span id="kpiOrigemPill" class="pill">–</span></div>
+      <div class="v" id="kpiQ0">–</div><span class="xs mut">m³/s defluente</span>
+    </div>
+    <div class="card kpi">
+      <div class="row"><span class="xs mut">CHEGADA B. DO PIRAÍ</span><span class="xs mono" style="color:#93c5fd">antes do desvio</span></div>
+      <div class="v" id="kpiQbp" style="color:#93c5fd">–</div><span class="xs mut" id="kpiHbp">–</span>
+    </div>
+    <div class="card kpi">
+      <div class="row"><span class="xs mut">JUSANTE STA. CECÍLIA</span><span class="xs mono" style="color:#6ee7b7" id="kpiPctJus">–</span></div>
+      <div class="v" id="kpiQjus" style="color:#6ee7b7">–</div><span class="xs mut">Vassouras → Levy Gasparian</span>
+    </div>
+    <div class="card kpi">
+      <div class="row"><span class="xs mut">CHEGADA TRÊS RIOS</span><span class="xs mono" id="kpiDtTR">–</span></div>
+      <div class="v" id="kpiHTR">–</div><span class="xs mut" id="kpiQTR">–</span>
+    </div>
+  </section>
+
+  <!-- ESTAÇÕES -->
+  <section class="card" style="display:grid;gap:10px">
+    <div class="row">
+      <div><h3 style="color:#67e8f9">Estações telemétricas — eixo REDEC 5 - Sul I</h3>
+        <span class="xs mut">Vazão medida acima da projetada vira aporte incremental para os trechos seguintes; a cota (cm) pode elevar o estágio do trecho.</span></div>
+      <span id="resumoGanho" class="mono xs" style="background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:4px 8px">–</span>
+    </div>
+    <div id="gridEst" class="grid g5" style="gap:10px"></div>
+    <div id="avisoCotas" class="aviso av-a xs"></div>
+  </section>
+
+  <!-- TABELA -->
+  <section class="card" style="display:grid;gap:10px">
+    <h3>Propagação por município — montante para jusante</h3>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Município / referência</th><th class="r">Dist.</th><th class="r">Trânsito</th><th>Previsão de chegada</th><th class="r">Vazão</th><th class="r">Cota (cm)</th><th>Estágio</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <span class="xs dim">Estimativa operacional simplificada (velocidade de onda fixa por regime + fator de afluentes). Não substitui boletins oficiais de INEA, CEMADEN, ANA ou ONS.</span>
+  </section>
+
+  <!-- ORIENTAÇÃO -->
+  <section class="card" style="display:grid;gap:10px">
+    <div class="row"><h3>Orientação operacional — REDEC 5 - Sul I / SEDEC-RJ</h3><span id="tagProt" class="pill">–</span></div>
+    <div id="listaProt" class="grid g2" style="gap:10px"></div>
+  </section>
+
+  <!-- PROCEDIMENTO SANTA CECÍLIA -->
+  <section class="card" style="display:grid;gap:12px;border-color:rgba(244,63,94,.4)">
+    <div class="row" style="border-bottom:1px solid var(--line);padding-bottom:10px">
+      <div><span class="xs" style="color:#fb7185;font-weight:800;letter-spacing:.05em">PROTOCOLO DE BIFURCAÇÃO HIDRÁULICA • KM 115</span>
+        <h3 style="color:#fff;margin-top:2px">Procedimento operacional de emergência — elevado volume de águas (Santa Cecília)</h3></div>
+      <span id="badgeSC" class="pill sx">Monitoramento preventivo</span>
+    </div>
+    <div id="bannerSC" class="aviso hidden"></div>
+    <div class="grid g2 small" style="gap:10px">
+      <div class="proc"><b style="color:#67e8f9">01 — Confirmação imediata da operação do desvio (Light / ONS / INEA)</b>Verificar com a operação da Light, o ONS e o INEA quanto está sendo efetivamente bombeado para o Rio Piraí e se há restrição, redução ou paralisação por manobra hidráulica. Qualquer queda no bombeamento eleva na hora a vazão que segue a jusante de Barra do Piraí; em cheias, o bombeamento atinge o limite e quase todo o acréscimo segue pela calha principal.</div>
+      <div class="proc"><b style="color:#fcd34d">02 — Efeito cascata no eixo Rio Piraí / Sistema Guandu</b>Com grande volume desviado somado à chuva local na bacia receptora, monitorar níveis e risco de extravasamento ao longo do Rio Piraí, reservatórios e canais do Sistema Light/Guandu, acompanhando ao mesmo tempo a parcela que permanece na calha do Paraíba do Sul.</div>
+      <div class="proc"><b style="color:#93c5fd">03 — Sincronismo UHE Funil e aportes incrementais (CEMADEN / INEA / ANA)</b>Cruzar continuamente a defluência da UHE Funil com os acumulados de chuva e as vazões das sub-bacias intermediárias para antecipar o pico real em Barra do Piraí e recalibrar o tempo de trânsito até Três Rios e Comendador Levy Gasparian.</div>
+      <div class="proc"><b style="color:#fda4af">04 — Prontidão REDEC 5 - Sul I, COMPDECs e registro no SISGEO</b>Acionar prontidão das equipes municipais e regionais nas áreas ribeirinhas e pontos críticos — Barra do Piraí, eixo do Rio Piraí e municípios a jusante até Três Rios e Comendador Levy Gasparian — mantendo o registro de ocorrências no SISGEO e boletins atualizados.</div>
+    </div>
+    <div class="aviso av-c xs">Ultrapassar o percentual de referência não é, por si só, emergência. O estágio de emergência é definido por gatilhos combinados: vazão ≥ 1.200 m³/s, cota de transbordo nas réguas, chuva acumulada e impacto humano/material.</div>
+  </section>
+</main>
+
+<div id="toast"></div>
+<div id="caixaCopia" class="hidden">
+  <div class="card" style="display:grid;gap:8px">
+    <div class="row"><h3>Copie a mensagem</h3><button class="b-cinza xs" onclick="document.getElementById('caixaCopia').classList.add('hidden')">Fechar</button></div>
+    <span class="xs mut">O navegador bloqueou a cópia automática (comum dentro do Google Sites). Selecione o texto abaixo e copie com Ctrl+C.</span>
+    <textarea id="txtCopia" rows="14" class="mono xs"></textarea>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script>
+/* ===================== CONFIGURAÇÃO ===================== */
+// Cole aqui o link Raw do seu JSON para a calculadora já abrir sincronizada:
+const URL_JSON_PADRAO = 'https://raw.githubusercontent.com/bcardoso78/telemetria-ana-redec5/main/data/ana_redec5.json';
+const ATUALIZAR_A_CADA_MIN = 15;   // recarga automática do JSON (0 = desliga)
+const HORAS_DADO_ANTIGO = 3;       // acima disso, avisa que a telemetria está velha
+
+const MUNICIPIOS = [
+  {id:'itatiaia',nome:'Itatiaia',detalhe:'Jusante imediata da UHE Funil',km:12,peso:0.10},
+  {id:'resende',nome:'Resende',detalhe:'Sede REDEC 5 - Sul I',km:28,peso:0.25},
+  {id:'portoreal',nome:'Porto Real',detalhe:'Margem direita',km:44,peso:0.35},
+  {id:'quatis',nome:'Quatis',detalhe:'Margem esquerda',km:50,peso:0.40},
+  {id:'barramansa',nome:'Barra Mansa',detalhe:'Confluência Rio Barra Mansa',km:74,peso:0.60},
+  {id:'voltaredonda',nome:'Volta Redonda',detalhe:'Ilha São João / Aero / Retiro',km:88,peso:0.72},
+  {id:'pinheiral',nome:'Pinheiral',detalhe:'Área ribeirinha',km:102,peso:0.85},
+  {id:'barradopirai',nome:'Barra do Piraí',detalhe:'Chegada à barragem de Santa Cecília (antes do desvio)',km:115,peso:1.00,bifurcacao:true},
+  {id:'vassouras',nome:'Vassouras',detalhe:'Pós-desvio • Barão de Juparanã / Desengano',km:142,peso:1.08,pos:true},
+  {id:'paraibadosul',nome:'Paraíba do Sul',detalhe:'Pós-desvio • Centro / Werneck',km:178,peso:1.18,pos:true},
+  {id:'tresrios',nome:'Três Rios',detalhe:'Pós-desvio • Confluência Piabanha e Paraibuna',km:205,peso:1.28,pos:true},
+  {id:'levygasparian',nome:'Comendador Levy Gasparian',detalhe:'Pós-desvio • Extremo jusante no RJ',km:218,peso:1.35,pos:true}
+];
+
+// Estações: códigos e cotas são PROVISÓRIOS até serem confirmados.
+// Se o JSON do GitHub trouxer "codigo"/"cotasRef"/"cotasConfirmadas", eles substituem estes.
+const ESTACOES = {
+  itatiaia:     {codigo:'', cotasRef:{atencao:260,alerta:330,transbordo:400}, cotasConfirmadas:false},
+  resende:      {codigo:'', cotasRef:{atencao:320,alerta:400,transbordo:480}, cotasConfirmadas:false},
+  barramansa:   {codigo:'', cotasRef:{atencao:350,alerta:430,transbordo:510}, cotasConfirmadas:false},
+  voltaredonda: {codigo:'', cotasRef:{atencao:380,alerta:460,transbordo:540}, cotasConfirmadas:false},
+  barradopirai: {codigo:'', cotasRef:{atencao:410,alerta:490,transbordo:570}, cotasConfirmadas:false}
+};
+const leituras = {}; Object.keys(ESTACOES).forEach(k => leituras[k] = {vazao:null,cota:null,dataHora:null});
+let metaJson = null, estado = null, timerJson = null;
+const medSC = {bombeamento:null, jusante:null};
+
+/* ===================== NÚCLEO DE CÁLCULO (puro) ===================== */
+const NIVEIS = ['NORMAL','ATENÇÃO','ALERTA','EMERGÊNCIA'];
+function velocidade(q){ return q < 400 ? 3.0 : q < 800 ? 4.5 : q < 1200 ? 6.0 : 7.0; }
+function sevVazao(q){ return q < 400 ? 0 : q < 800 ? 1 : q < 1200 ? 2 : 3; }
+function sevCota(c, ref){
+  if (c === null || c === undefined || !ref) return -1;
+  return c >= ref.transbordo ? 3 : c >= ref.alerta ? 2 : c >= ref.atencao ? 1 : 0;
+}
+function calcular(p){
+  // p: {q0, fator, pct, cap, inicio(Date), leituras, estacoes}
+  const v = velocidade(p.q0);
+  // excesso medido (medida - projetado) em cada estação com leitura; entre duas
+  // estações interpola pela distância; após a última, mantém o último excesso.
+  const pre = MUNICIPIOS.filter(x => !x.pos).map(m => {
+    const base = p.q0 * (1 + p.fator * m.peso), lt = p.leituras[m.id];
+    const med = lt && lt.vazao !== null;
+    return {m, base, lt, med, ex: med ? Math.max(0, lt.vazao - base) : null};
+  });
+  const linhas = [];
+  let excesso = 0, refGanho = null;
+  pre.forEach((e, i) => {
+    let q, origem = 'Calculada';
+    if (e.med){ q = e.lt.vazao; origem = 'Medida'; excesso = e.ex; refGanho = e.ex > 0 ? e.m.nome : null; }
+    else {
+      const ant = [...pre.slice(0, i)].reverse().find(x => x.med), prox = pre.slice(i + 1).find(x => x.med);
+      let ex = ant ? ant.ex : 0;
+      if (ant && prox) ex = ant.ex + (prox.ex - ant.ex) * (e.m.km - ant.m.km) / (prox.m.km - ant.m.km);
+      q = e.base + ex; if (ex > 0) origem = 'Ajustada';
+    }
+    linhas.push({...e.m, q, origem, lt: e.lt});
+  });
+  const qbp = linhas.find(l => l.id === 'barradopirai').q;
+  const desvioRef = qbp * p.pct / 100;
+  const medido = p.desvioMedido !== null && p.desvioMedido !== undefined;
+  const desvio = medido ? Math.max(0, Math.min(p.desvioMedido, qbp)) : Math.max(0, Math.min(desvioRef, p.cap));
+  const limitado = !medido && desvioRef > p.cap;
+  const jus = qbp - desvio;
+  for (const m of MUNICIPIOS.filter(x => x.pos)){
+    const q = jus + Math.max(0, p.q0 * p.fator * (m.peso - 1));
+    linhas.push({...m, q, origem: excesso > 0 ? 'Ajustada' : 'Calculada', lt:null});
+  }
+  for (const l of linhas){
+    l.q = Math.round(l.q);
+    l.horas = l.km / v;
+    l.chegada = new Date(p.inicio.getTime() + l.horas * 3600e3);
+    const est = p.estacoes[l.id];
+    l.cota = l.lt ? l.lt.cota : null;
+    l.sv = sevVazao(l.q);
+    l.sc = sevCota(l.cota, est && est.cotasConfirmadas ? est.cotasRef : null);
+    l.sev = Math.max(l.sv, l.sc);
+    l.motivo = l.sc > l.sv ? 'cota' : (l.sc === l.sv && l.sc > 0 ? 'vazão + cota' : 'vazão');
+  }
+  const sevGlobal = Math.max(sevVazao(p.q0), ...linhas.map(l => l.sev));
+  return {v, excesso: Math.round(excesso), refGanho, linhas, qbp: Math.round(qbp),
+          desvio: Math.round(desvio), jus: Math.round(qbp - Math.round(desvio)), limitado, medido, desvioRef: Math.round(desvioRef), sevGlobal};
+}
+
+/* ===================== EXTRAÇÃO DE TEXTO (puro) ===================== */
+function num(s){ return parseFloat(String(s).replace(/\.(?=\d{3}\b)/g,'').replace(',','.')); }
+function extrairBoletim(texto){
+  const t = texto.replace(/\s+/g,' ');
+  const N = '(\\d{1,3}(?:\\.\\d{3})+|\\d{2,5})(?:[.,]\\d+)?';
+  const res = {vazao:null, metodo:null, auto:false, hora:null, data:null};
+  let m = t.match(new RegExp('(?:deflu[êe]ncia|defluente|vaz[ãa]o\\s+defluente)[^\\d]{0,30}' + N,'i'));
+  if (m){ res.vazao = Math.round(num(m[0].match(new RegExp(N))[0])); res.metodo = 'defluência'; res.auto = true; }
+  if (!res.vazao){
+    const tb = t.match(new RegExp('turbinad[ao][^\\d]{0,25}' + N,'i'));
+    const vt = t.match(new RegExp('vertid[ao][^\\d]{0,25}' + N,'i'));
+    if (tb && vt){
+      res.vazao = Math.round(num(tb[0].match(new RegExp(N))[0]) + num(vt[0].match(new RegExp(N))[0]));
+      res.metodo = 'turbinada + vertida'; res.auto = true;
+    }
+  }
+  if (!res.vazao){
+    const u = t.match(new RegExp(N + '\\s*m\\s*[³3]\\s*/\\s*s','i'));
+    if (u){ res.vazao = Math.round(num(u[0].match(new RegExp(N))[0])); res.metodo = 'primeiro valor em m³/s'; res.auto = false; }
+  }
+  const h = t.match(/\b([01]?\d|2[0-3])[:h]([0-5]\d)\b/);
+  if (h) res.hora = h[1].padStart(2,'0') + ':' + h[2];
+  const d = t.match(/\b([0-3]?\d)\/([01]?\d)\/(\d{4})\b/);
+  if (d) res.data = `${d[3]}-${d[2].padStart(2,'0')}-${d[1].padStart(2,'0')}`;
+  return res;
+}
+
+/* ===================== INTERFACE ===================== */
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString('pt-BR');
+const dur = h => { const t = Math.round(h*60); return `+${String(Math.floor(t/60)).padStart(2,'0')}h ${String(t%60).padStart(2,'0')}m`; };
+function dataHora(d){ return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}) + ' ' + d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}); }
+function nomeEst(id){ return MUNICIPIOS.find(m => m.id === id).nome; }
+
+window.addEventListener('DOMContentLoaded', () => {
+  const a = new Date();
+  $('dataBoletim').value = `${a.getFullYear()}-${String(a.getMonth()+1).padStart(2,'0')}-${String(a.getDate()).padStart(2,'0')}`;
+  $('horaBoletim').value = `${String(a.getHours()).padStart(2,'0')}:${String(a.getMinutes()).padStart(2,'0')}`;
+  let salvo = null; try { salvo = localStorage.getItem('urlJsonAna'); } catch(e){}
+  $('urlJson').value = URL_JSON_PADRAO || salvo || '';
+  renderEstacoes(); recalcular();
+  if ($('urlJson').value) puxarJson(true);
+});
+
+window.addEventListener('paste', e => {
+  const items = e.clipboardData && e.clipboardData.items; if (!items) return;
+  for (const it of items){ if (it.type.startsWith('image/')){ e.preventDefault(); aba('imagem'); ocr(it.getAsFile()); return; } }
+});
+
+function aba(n){
+  ['manual','ana','texto','imagem'].forEach(k => { $('p-'+k).classList.toggle('hidden', k !== n); $('tab-'+k).classList.toggle('on', k === n); });
+}
+function cenario(q,f){ $('vazaoFunil').value = q; $('fatorAfluentes').value = f; recalcular(); toast(`Cenário: ${q} m³/s`); }
+function syncPct(v){ v = Math.max(0, Math.min(100, parseFloat(v) || 0)); $('pctDesvio').value = v; $('sliderDesvio').value = v; recalcular(); }
+function padraoDesvio(){ $('capBomb').value = 160; syncPct(62); toast('Santa Cecília: 62% limitado a 160 m³/s.'); }
+
+function renderEstacoes(){
+  $('gridEst').innerHTML = Object.keys(ESTACOES).map(id => {
+    const e = ESTACOES[id], l = leituras[id];
+    return `<div class="est">
+      <div class="row"><b class="small">${nomeEst(id)}</b><span class="mono xs" style="color:${e.codigo ? '#67e8f9' : '#fbbf24'}">${e.codigo ? 'ANA ' + e.codigo : 'código a definir'}</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+        <div><span class="xs mut">Vazão m³/s</span><input type="number" value="${l.vazao ?? ''}" placeholder="—" oninput="editarLeitura('${id}','vazao',this.value)"></div>
+        <div><span class="xs mut">Cota cm</span><input type="number" value="${l.cota ?? ''}" placeholder="—" oninput="editarLeitura('${id}','cota',this.value)" style="color:#fde68a"></div>
+      </div>
+      <div class="row xs"><span class="mut">Transb.: <b class="mono" style="color:#fda4af">${e.cotasRef.transbordo}</b>${e.cotasConfirmadas ? '' : '<span style="color:#fbbf24">*</span>'}</span><span id="tagCota-${id}"></span></div>
+      <span class="xs dim" id="hora-${id}">${l.dataHora ? 'Leitura: ' + l.dataHora : ''}</span>
+    </div>`;
+  }).join('');
+  const prov = Object.keys(ESTACOES).filter(id => !ESTACOES[id].cotasConfirmadas).map(nomeEst);
+  const semCod = Object.keys(ESTACOES).filter(id => !ESTACOES[id].codigo).map(nomeEst);
+  const partes = [];
+  if (prov.length) partes.push(`<b>* Cotas de referência ainda não confirmadas</b> (${prov.join(', ')}): a cota medida aparece, mas <b>não entra no estágio</b> até você informar as cotas oficiais de atenção/alerta/transbordo de cada régua (INEA/SGB/COMPDEC) e marcar cotasConfirmadas = true. Atenção: em Volta Redonda e Vargem Alegre a ANA informa a cota como altitude (ex.: 36999 cm). Substitua pelas cotas oficiais de atenção/alerta/transbordo de cada régua (INEA/SGB/COMPDEC) em <span class="mono">config/estacoes.json</span>.`);
+  if (semCod.length) partes.push(`<b>Sem estação telemétrica da ANA</b> (${semCod.join(', ')}): a vazão desse trecho é estimada; a leitura pode ser digitada à mão no cartão.`);
+  $('avisoCotas').innerHTML = partes.join('<br>');
+  $('avisoCotas').classList.toggle('hidden', !partes.length);
+}
+function editarLeitura(id, campo, v){ const n = parseFloat(v); leituras[id][campo] = (!isNaN(n) && n >= 0) ? n : null; recalcular(); }
+
+// Bombeamento real em Santa Cecília: 1º a saída do túnel; se faltar, a diferença
+// entre a chegada medida (Vargem Alegre) e a vazão medida a jusante da barragem.
+function desvioMedidoAtual(){
+  const b = medSC.bombeamento, j = medSC.jusante, bp = leituras.barradopirai;
+  if (b && b.vazao != null) return {valor: b.vazao, fonte: 'túnel', hora: b.dataHora};
+  if (j && j.vazao != null && bp && bp.vazao != null) return {valor: Math.max(0, bp.vazao - j.vazao), fonte: 'diferença', hora: j.dataHora};
+  return {valor: null};
+}
+function lerParametros(){
+  const [y,mo,d] = ($('dataBoletim').value || '').split('-').map(Number);
+  const [hh,mm] = ($('horaBoletim').value || '08:00').split(':').map(Number);
+  const inicio = y ? new Date(y, mo-1, d, hh||0, mm||0) : new Date();
+  return { q0: Math.max(0, parseFloat($('vazaoFunil').value) || 0), fator: parseFloat($('fatorAfluentes').value) || 0,
+    pct: Math.max(0, Math.min(100, parseFloat($('pctDesvio').value) || 0)), cap: Math.max(0, parseFloat($('capBomb').value) || 0),
+    inicio, leituras, estacoes: ESTACOES,
+    desvioMedido: $('usarBombMedido').checked ? desvioMedidoAtual().valor : null };
+}
+
+function recalcular(){
+  const p = lerParametros(), r = calcular(p);
+  estado = {p, r};
+  $('infoVel').textContent = `Velocidade da onda: ${r.v.toFixed(1).replace('.',',')} km/h`;
+  const pctEf = r.qbp ? Math.round(r.desvio / r.qbp * 100) : 0;
+  $('barPirai').style.width = pctEf + '%'; $('barParaiba').style.width = (100 - pctEf) + '%';
+  $('pctEfPirai').textContent = pctEf; $('pctEfParaiba').textContent = 100 - pctEf;
+  $('vPirai').textContent = fmt(r.desvio); $('vParaiba').textContent = fmt(r.jus);
+  $('avisoCap').classList.toggle('hidden', !r.limitado);
+  const j = medSC.jusante, dm = desvioMedidoAtual();
+  $('boxMedSC').classList.toggle('hidden', dm.valor === null);
+  if (dm.valor !== null){
+    $('txtMedSC').innerHTML = (dm.fonte === 'túnel'
+        ? `Bombeado agora (saída do túnel): <b style="color:#67e8f9">${fmt(dm.valor)} m³/s</b> (${dm.hora || 's/ hora'})`
+        : `Desvio estimado pela medição: <b style="color:#67e8f9">${fmt(dm.valor)} m³/s</b> (chegada medida − vazão medida a jusante; a estação do túnel não informou vazão)`) +
+      (j && j.vazao != null ? ` • Jusante da barragem agora: <b style="color:#93c5fd">${fmt(j.vazao)} m³/s</b> (${j.dataHora || 's/ hora'})` : '') +
+      (r.medido ? '<br><span class="dim">A projeção usa o bombeamento medido; percentual e capacidade ficam como reserva se a medição faltar.</span>' : '');
+  }
+  if (r.limitado) $('avisoCap').innerHTML = `Bombeamento no limite: ${p.pct}% de ${fmt(r.qbp)} m³/s seriam ${fmt(r.desvioRef)} m³/s, mas a elevatória desvia no máximo <b>${fmt(p.cap)} m³/s</b>. Seguem para jusante <b>${fmt(r.jus)} m³/s</b> (${100 - pctEf}% da chegada).`;
+
+  const sOrig = sevVazao(p.q0);
+  $('kpiQ0').textContent = fmt(p.q0);
+  $('kpiOrigemPill').className = 'pill s' + sOrig; $('kpiOrigemPill').textContent = NIVEIS[sOrig];
+  const bp = r.linhas.find(l => l.id === 'barradopirai'), tr = r.linhas.find(l => l.id === 'tresrios');
+  $('kpiQbp').textContent = fmt(r.qbp); $('kpiHbp').textContent = 'Prev. ' + dataHora(bp.chegada);
+  $('kpiQjus').textContent = fmt(r.jus); $('kpiPctJus').textContent = (100 - pctEf) + '% na calha';
+  $('kpiHTR').textContent = tr.chegada.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  $('kpiDtTR').textContent = dur(tr.horas);
+  $('kpiQTR').textContent = `${tr.chegada.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})} • ${fmt(tr.q)} m³/s`;
+  $('resumoGanho').innerHTML = r.excesso > 0 ? `Aporte incremental medido: <b style="color:#67e8f9">+${fmt(r.excesso)} m³/s</b> (última estação: ${r.refGanho})` : 'Aporte incremental medido: +0 m³/s';
+
+  Object.keys(ESTACOES).forEach(id => {
+    const el = $('tagCota-' + id); if (!el) return;
+    const s = sevCota(leituras[id].cota, ESTACOES[id].cotasConfirmadas ? ESTACOES[id].cotasRef : null);
+    el.innerHTML = leituras[id].cota !== null && !ESTACOES[id].cotasConfirmadas ? '<span class="dim">cota sem referência oficial</span>' : s < 0 ? '<span class="dim">sem cota</span>' : `<span class="pill s${s}">${NIVEIS[s]}</span>`;
+  });
+
+  renderTabela(r, p); renderProtocolo(r); renderSC(r, bp, p);
+}
+
+function renderTabela(r, p){
+  let h = '';
+  for (const l of r.linhas){
+    const fonte = l.origem === 'Medida' ? ' <span class="pill" style="color:#67e8f9;border-color:#155e75">ANA</span>' : l.origem === 'Ajustada' ? ' <span class="xs" style="color:#67e8f9">aj.</span>' : '';
+    let cota = '<span class="dim">—</span>';
+    const e = ESTACOES[l.id];
+    if (l.cota !== null && e && !e.cotasConfirmadas){ cota = `<div class="mono dim">${fmt(l.cota)}</div><div class="xs dim">sem ref. oficial</div>`; }
+    else if (l.cota !== null && e){ const f = e.cotasRef.transbordo - l.cota; cota = `<div class="mono t${Math.max(0,l.sc)}"><b>${fmt(l.cota)}</b></div><div class="xs mut mono">${f > 0 ? 'folga ' + fmt(f) : 'acima +' + fmt(-f)}</div>`; }
+    const cor = ['#34d399','#fbbf24','#fb923c','#f43f5e'][l.sev];
+    h += `<tr><td><b><span class="dot" style="background:${cor}"></span>${l.nome}</b><div class="xs mut" style="padding-left:14px">${l.detalhe}</div></td>
+      <td class="r mono small">${l.km} km</td><td class="r mono small">${dur(l.horas)}</td>
+      <td class="mono small"><b>${l.chegada.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</b> <span class="mut">${l.chegada.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</span></td>
+      <td class="r mono t${l.sv}"><b>${fmt(l.q)}</b>${fonte}</td><td class="r">${cota}</td>
+      <td><span class="pill s${l.sev}">${NIVEIS[l.sev]}</span>${l.sev > 0 ? `<div class="xs dim">por ${l.motivo}</div>` : ''}</td></tr>`;
+    if (l.bifurcacao){
+      h += `<tr class="bif"><td colspan="7"><div class="row small"><b style="color:#67e8f9">↳ BIFURCAÇÃO SANTA CECÍLIA (KM 115)</b>
+        <span class="mono xs"><span style="color:#a5f3fc">Rio Piraí: <b>${fmt(r.desvio)}</b> m³/s${r.medido ? ' (medido)' : r.limitado ? ' (limite de bombeamento)' : ''}</span> &nbsp;|&nbsp; <span style="color:#bfdbfe">Calha jusante: <b>${fmt(r.jus)}</b> m³/s</span></span></div></td></tr>`;
+    }
+  }
+  $('tbody').innerHTML = h;
+}
+
+function renderProtocolo(r){
+  const n = NIVEIS[r.sevGlobal];
+  const criticos = r.linhas.filter(l => l.sev === r.sevGlobal && r.sevGlobal > 0).map(l => l.nome);
+  const A = {
+    0:['Monitoramento de rotina das estações telemétricas e boletins da UHE Funil.', `Operação regular em Santa Cecília: ${fmt(r.desvio)} m³/s ao Rio Piraí e ${fmt(r.jus)} m³/s na calha principal.`],
+    1:['Emitir aviso preventivo às COMPDECs da REDEC 5 - Sul I.', `Chegada estimada de ${fmt(r.qbp)} m³/s em Barra do Piraí: confirmar o bombeamento em Santa Cecília.`],
+    2:['Mobilizar equipes municipais e da REDEC 5 - Sul I; alertar comunidades ribeirinhas.', `Monitorar remanso em Barra do Piraí (${fmt(r.qbp)} m³/s) e a vazão que segue a jusante (${fmt(r.jus)} m³/s) rumo a Três Rios.`],
+    3:['ESTÁGIO CRÍTICO: acionar planos de contingência municipais e avaliar retirada preventiva.', `Chegada crítica em Barra do Piraí (${fmt(r.qbp)} m³/s); ${fmt(r.jus)} m³/s seguem para Vassouras, Paraíba do Sul, Três Rios e Levy Gasparian.`]
+  }[r.sevGlobal];
+  if (criticos.length) A.push(`Trechos que definem o estágio: ${criticos.join(', ')}.`);
+  $('tagProt').className = 'pill s' + r.sevGlobal; $('tagProt').textContent = 'Estágio de ' + n;
+  $('listaProt').innerHTML = A.map((t,i) => `<div class="proc small" style="display:flex;gap:8px"><span class="mono xs" style="background:#1e293b;border-radius:6px;padding:1px 6px;height:fit-content">0${i+1}</span><span>${t}</span></div>`).join('');
+}
+
+function renderSC(r, bp, p){
+  const b = $('badgeSC'), ban = $('bannerSC'), hora = dataHora(bp.chegada);
+  if (r.qbp >= 1200 || bp.sev >= 3){
+    b.className = 'pill s3'; b.textContent = `EMERGÊNCIA STA. CECÍLIA (${fmt(r.qbp)} m³/s)`;
+    ban.className = 'aviso av-r'; ban.innerHTML = `<b>ALERTA CRÍTICO EM BARRA DO PIRAÍ:</b> chegada estimada de <b>${fmt(r.qbp)} m³/s</b> em ${hora}; cerca de <b>${fmt(r.jus)} m³/s</b> seguem a jusante. Executar imediatamente as 4 medidas abaixo.`;
+  } else if (r.qbp >= 800 || bp.sev === 2){
+    b.className = 'pill s2'; b.textContent = `ALERTA STA. CECÍLIA (${fmt(r.qbp)} m³/s)`;
+    ban.className = 'aviso av-o'; ban.innerHTML = `<b>ATENÇÃO ELEVADA EM SANTA CECÍLIA:</b> volume projetado de <b>${fmt(r.qbp)} m³/s</b> em ${hora}. Confirmar bombeamento junto à Light/ONS/INEA.`;
+  } else { b.className = 'pill sx'; b.textContent = `Protocolo permanente (${fmt(r.qbp)} m³/s em B. do Piraí)`; ban.className = 'aviso hidden'; }
+}
+
+/* ===================== TELEMETRIA (GitHub Raw) ===================== */
+function aplicarJson(j){
+  metaJson = j;
+  if ($('usarFunilJson').checked && j.vazaoFunil != null && !isNaN(parseFloat(j.vazaoFunil))) $('vazaoFunil').value = Math.round(parseFloat(j.vazaoFunil));
+  if (j.desvioSantaCeciliaPct != null) syncPct(j.desvioSantaCeciliaPct);
+  if (j.capacidadeBombeamento != null) $('capBomb').value = j.capacidadeBombeamento;
+  const est = j.estacoes || {};
+  for (const id of Object.keys(ESTACOES)){
+    const it = est[id]; if (!it) continue;
+    if (it.codigo !== undefined) ESTACOES[id].codigo = it.codigo || '';
+    if (it.cotasRef) ESTACOES[id].cotasRef = it.cotasRef;
+    if (it.cotasConfirmadas !== undefined) ESTACOES[id].cotasConfirmadas = !!it.cotasConfirmadas;
+    leituras[id].vazao = it.vazao != null ? parseFloat(it.vazao) : null;
+    leituras[id].cota = it.cota != null ? parseFloat(it.cota) : null;
+    leituras[id].dataHora = it.dataHora || null;
+  }
+  const sc = j.santaCecilia || {};
+  medSC.bombeamento = sc.bombeamento || null; medSC.jusante = sc.jusante || null;
+  $('statusAna').innerHTML = `<span class="t0">Sincronizado — ${j.atualizadoEm || 'sem data'}</span>`;
+  verificarIdade(j);
+  renderEstacoes(); recalcular();
+}
+function verificarIdade(j){
+  const av = $('avisoDados'); av.classList.add('hidden');
+  const m = (j.atualizadoEm || '').match(/(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2})/);
+  const falhas = Object.entries(j.estacoes || {}).filter(([,e]) => e.erro && e.codigo).map(([id]) => nomeEst(id));
+  const msgs = [];
+  if (m){
+    const t = new Date(+m[3], +m[2]-1, +m[1], +m[4], +m[5]);
+    const h = (Date.now() - t.getTime()) / 3600e3;
+    if (h > HORAS_DADO_ANTIGO) msgs.push(`A telemetria do GitHub foi atualizada há ${Math.floor(h)} h (${j.atualizadoEm}). Confira se o workflow do GitHub Actions está rodando.`);
+  }
+  if (falhas.length) msgs.push(`Última coleta sem resposta da ANA para: ${falhas.join(', ')} (mantido o último valor válido).`);
+  if (msgs.length){ av.innerHTML = msgs.join('<br>'); av.classList.remove('hidden'); }
+}
+async function puxarJson(silencioso){
+  const url = $('urlJson').value.trim();
+  if (!url){ if (!silencioso) toast('Informe o link Raw do JSON.'); return; }
+  try { localStorage.setItem('urlJsonAna', url); } catch(e){}
+  $('statusAna').innerHTML = '<span style="color:#67e8f9">Consultando…</span>';
+  try {
+    const r = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), {cache:'no-store'});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    aplicarJson(await r.json());
+    if (!silencioso) toast('Telemetria carregada.');
+  } catch(err){
+    $('statusAna').innerHTML = `<span class="t1">Falha (${err.message}). Confira se o link é o “Raw” e se o repositório é público.</span>`;
+    if (!silencioso) toast('Não foi possível baixar o JSON.');
+  }
+  clearTimeout(timerJson);
+  if (ATUALIZAR_A_CADA_MIN > 0) timerJson = setTimeout(() => puxarJson(true), ATUALIZAR_A_CADA_MIN * 60e3);
+}
+function simularAna(){
+  const agora = new Date(), p2 = n => String(n).padStart(2,'0');
+  aplicarJson({ atualizadoEm: `${p2(agora.getDate())}/${p2(agora.getMonth()+1)}/${agora.getFullYear()} ${p2(agora.getHours())}:${p2(agora.getMinutes())}`,
+    vazaoFunil: 860, estacoes: { itatiaia:{vazao:910,cota:285}, resende:{vazao:1020,cota:365}, barramansa:{vazao:1180,cota:445}, voltaredonda:{vazao:1240,cota:475}, barradopirai:{vazao:1320,cota:505} }, santaCecilia:{bombeamento:{vazao:155,dataHora:'simulado'}, jusante:{vazao:1150,dataHora:'simulado'}} });
+  $('statusAna').innerHTML = '<span class="t1">Carga SIMULADA (teste) — não são dados reais</span>';
+}
+function limparAna(){ Object.keys(leituras).forEach(k => leituras[k] = {vazao:null,cota:null,dataHora:null}); medSC.bombeamento = medSC.jusante = null; metaJson = null; $('statusAna').textContent = 'Leituras limpas'; $('avisoDados').classList.add('hidden'); renderEstacoes(); recalcular(); }
+
+/* ===================== BOLETIM / OCR ===================== */
+function aplicarExtracao(res, origem){
+  if (res.hora) $('horaBoletim').value = res.hora;
+  if (res.data) $('dataBoletim').value = res.data;
+  if (res.vazao && res.auto){ $('vazaoFunil').value = res.vazao; recalcular(); return true; }
+  return false;
+}
+function lerTexto(){
+  const t = $('textoBoletim').value.trim(); if (!t) return toast('Cole o texto do boletim.');
+  const res = extrairBoletim(t);
+  if (res.vazao && res.auto){ aplicarExtracao(res); aba('manual'); toast(`Boletim lido (${res.metodo}): ${fmt(res.vazao)} m³/s`); }
+  else if (res.vazao){
+    aplicarExtracao(res);
+    $('resTexto').innerHTML = `Encontrei <b>${fmt(res.vazao)} m³/s</b> (${res.metodo}), mas sem a palavra “defluência”. <a href="#" style="color:#67e8f9" onclick="$('vazaoFunil').value=${res.vazao};recalcular();aba('manual');return false">Usar este valor</a>`;
+  } else $('resTexto').textContent = 'Não identifiquei a vazão. Digite na aba Manual.';
+}
+function soltar(e){ e.preventDefault(); const f = e.dataTransfer.files[0]; if (f && f.type.startsWith('image/')) ocr(f); }
+function limparImg(){ $('promptImg').classList.remove('hidden'); $('prevImg').classList.add('hidden'); $('arqImg').value = ''; $('ocrValor').value = ''; }
+function aplicarOcr(){ const v = parseFloat($('ocrValor').value); if (v > 0){ $('vazaoFunil').value = Math.round(v); recalcular(); toast(`Vazão ${fmt(v)} m³/s aplicada.`); } }
+function ocr(file){
+  const rd = new FileReader();
+  rd.onload = async ev => {
+    $('promptImg').classList.add('hidden'); $('prevImg').classList.remove('hidden'); $('imgPrev').src = ev.target.result;
+    const st = $('ocrStatus'), det = $('ocrDet'); st.className = 'pill sx'; st.textContent = 'Lendo imagem…'; det.textContent = '';
+    try {
+      if (typeof Tesseract === 'undefined') throw new Error('biblioteca de OCR não carregou');
+      const out = await Tesseract.recognize(ev.target.result, 'por');
+      const res = extrairBoletim(out.data.text || '');
+      if (res.vazao){
+        $('ocrValor').value = res.vazao;
+        if (aplicarExtracao(res)){ st.className = 'pill s0'; st.textContent = `Lido: ${fmt(res.vazao)} m³/s`; det.textContent = `Aplicado automaticamente (${res.metodo}). Confira o valor.`; }
+        else { st.className = 'pill s1'; st.textContent = `Sugestão: ${fmt(res.vazao)} m³/s`; det.textContent = 'Confira e clique em Aplicar.'; }
+      } else { st.className = 'pill s1'; st.textContent = 'Confirmação manual'; det.textContent = 'Não achei a vazão no print. Digite o valor e clique em Aplicar.'; }
+    } catch(err){ st.className = 'pill s1'; st.textContent = 'OCR indisponível'; det.textContent = `${err.message || 'Erro na leitura'}. Digite o valor e clique em Aplicar.`; }
+  };
+  rd.readAsDataURL(file);
+}
+
+/* ===================== WHATSAPP ===================== */
+function mensagemWhatsApp(){
+  const {p, r} = estado;
+  const linhas = r.linhas.map(l => `• *${l.nome}*: ${fmt(l.q)} m³/s — ${dataHora(l.chegada)} [${NIVEIS[l.sev]}]${l.cota !== null ? ` | cota ${fmt(l.cota)} cm` : ''}`).join('\n');
+  const fonte = metaJson ? `\n_Telemetria: ${metaJson.atualizadoEm || 's/ data'}_` : '';
+  return `*SEDEC-RJ | REDEC 5 - SUL I*\n*Monitoramento Hidrológico — Rio Paraíba do Sul*\n\n` +
+    `*UHE Funil:* ${fmt(p.q0)} m³/s (*${NIVEIS[sevVazao(p.q0)]}*) — boletim ${dataHora(p.inicio)}\n` +
+    `*Chegada em Barra do Piraí:* ${fmt(r.qbp)} m³/s\n` +
+    `*Santa Cecília:* ${fmt(r.desvio)} m³/s ao Rio Piraí${r.medido ? ' (desvio medido ANA)' : r.limitado ? ' (limite de bombeamento)' : ''} | ${fmt(r.jus)} m³/s seguem no Paraíba do Sul\n` +
+    `*Estágio geral:* *${NIVEIS[r.sevGlobal]}*\n\n${linhas}${fonte}\n\n_Estimativa operacional; confirmar com INEA/CEMADEN/ANA/ONS._`;
+}
+async function copiarWhatsApp(){
+  if (!estado) return;
+  const msg = mensagemWhatsApp();
+  try { await navigator.clipboard.writeText(msg); return toast('Mensagem copiada para o WhatsApp.'); } catch(e){}
+  try {
+    const ta = document.createElement('textarea'); ta.value = msg; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove();
+    if (ok) return toast('Mensagem copiada para o WhatsApp.');
+  } catch(e){}
+  $('txtCopia').value = msg; $('caixaCopia').classList.remove('hidden'); $('txtCopia').select();
+}
+function toast(t){ const d = document.createElement('div'); d.textContent = t; $('toast').appendChild(d); setTimeout(() => d.remove(), 3500); }
+</script>
+</body>
+</html>
