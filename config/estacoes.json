@@ -3,10 +3,57 @@
   "desvioSantaCeciliaPct": 62,
   "capacidadeBombeamento": 160,
   "estacoes": {
-    "itatiaia":     { "codigo": "", "cotasRef": { "atencao": 260, "alerta": 330, "transbordo": 400 }, "cotasConfirmadas": false },
-    "resende":      { "codigo": "", "cotasRef": { "atencao": 320, "alerta": 400, "transbordo": 480 }, "cotasConfirmadas": false },
-    "barramansa":   { "codigo": "", "cotasRef": { "atencao": 350, "alerta": 430, "transbordo": 510 }, "cotasConfirmadas": false },
-    "voltaredonda": { "codigo": "", "cotasRef": { "atencao": 380, "alerta": 460, "transbordo": 540 }, "cotasConfirmadas": false },
-    "barradopirai": { "codigo": "", "cotasRef": { "atencao": 410, "alerta": 490, "transbordo": 570 }, "cotasConfirmadas": false }
+    "itatiaia": {
+      "codigo": "58242000",
+      "cotasRef": {
+        "atencao": 260,
+        "alerta": 330,
+        "transbordo": 400
+      },
+      "cotasConfirmadas": false
+    },
+    "resende": {
+      "codigo": "",
+      "cotasRef": {
+        "atencao": 320,
+        "alerta": 400,
+        "transbordo": 480
+      },
+      "cotasConfirmadas": false
+    },
+    "barramansa": {
+      "codigo": "58300000",
+      "cotasRef": {
+        "atencao": 350,
+        "alerta": 430,
+        "transbordo": 510
+      },
+      "cotasConfirmadas": false
+    },
+    "voltaredonda": {
+      "codigo": "58305000",
+      "cotasRef": {
+        "atencao": 380,
+        "alerta": 460,
+        "transbordo": 540
+      },
+      "cotasConfirmadas": false
+    },
+    "barradopirai": {
+      "codigo": "58315000",
+      "cotasRef": {
+        "atencao": 410,
+        "alerta": 490,
+        "transbordo": 570
+      },
+      "cotasConfirmadas": false
+    }
+  },
+  "_estacoes_escolhidas": {
+    "itatiaia": "58242000 UHE FUNIL JUSANTE 1",
+    "resende": "sem estação telemétrica no Rio Paraíba do Sul em Resende",
+    "barramansa": "58300000 UHE FUNIL JUSANTE 2",
+    "voltaredonda": "58305000 UEL SANTA CECÍLIA VOLTA REDONDA",
+    "barradopirai": "58315000 UEL SANTA CECÍLIA VARGEM ALEGRE (montante da barragem)"
   }
 }
