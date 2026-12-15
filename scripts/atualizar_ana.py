@@ -116,6 +116,22 @@ def main():
                 print(f"[AVISO] {nome} ({item['codigo']}): {exc}")
         saida_est[nome] = item
 
+    santa_cecilia = {}
+    for nome, e in (cfg.get("pontosSantaCecilia") or {}).items():
+        ant = (anterior.get("santaCecilia") or {}).get(nome, {})
+        item = {"codigo": e["codigo"], "descricao": e.get("descricao", ""),
+                "vazao": ant.get("vazao"), "dataHora": ant.get("dataHora")}
+        try:
+            v, _c, dh = consultar(e["codigo"], inicio, fim)
+            if v is None:
+                item["erro"] = "ANA sem vazão nas últimas 24 h"
+            else:
+                item.update(vazao=v, dataHora=dh)
+        except Exception as exc:
+            item["erro"] = f"falha na consulta: {type(exc).__name__}"
+            print(f"[AVISO] Santa Cecília {nome} ({e['codigo']}): {exc}")
+        santa_cecilia[nome] = item
+
     payload = {
         "fonte": "ANA - Telemetria (REDEC 5 - Sul I)",
         "atualizadoEm": agora.strftime("%d/%m/%Y %H:%M"),
@@ -125,6 +141,7 @@ def main():
         "desvioSantaCeciliaPct": cfg.get("desvioSantaCeciliaPct", 62),
         "capacidadeBombeamento": cfg.get("capacidadeBombeamento", 160),
         "estacoes": saida_est,
+        "santaCecilia": santa_cecilia,
     }
     os.makedirs(os.path.dirname(CAMINHO_SAIDA), exist_ok=True)
     with open(CAMINHO_SAIDA, "w", encoding="utf-8") as f:
