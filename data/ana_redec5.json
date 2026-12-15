@@ -1,0 +1,70 @@
+{
+  "fonte": "ANA - Telemetria (REDEC 5 - Sul I)",
+  "atualizadoEm": "15/12/2026 15:36",
+  "vazaoFunil": null,
+  "desvioSantaCeciliaPct": 62,
+  "capacidadeBombeamento": 160,
+  "estacoes": {
+    "itatiaia": {
+      "codigo": "58242000",
+      "cotasRef": {
+        "atencao": 260,
+        "alerta": 330,
+        "transbordo": 400
+      },
+      "cotasConfirmadas": false,
+      "vazao": 548.9,
+      "cota": 377,
+      "dataHora": "15/12/2026 14:00"
+    },
+    "resende": {
+      "codigo": "",
+      "cotasRef": {
+        "atencao": 320,
+        "alerta": 400,
+        "transbordo": 480
+      },
+      "cotasConfirmadas": false,
+      "vazao": null,
+      "cota": null,
+      "dataHora": null,
+      "erro": "sem código configurado"
+    },
+    "barramansa": {
+      "codigo": "58300000",
+      "cotasRef": {
+        "atencao": 350,
+        "alerta": 430,
+        "transbordo": 510
+      },
+      "cotasConfirmadas": false,
+      "vazao": 739.2,
+      "cota": 383,
+      "dataHora": "15/12/2026 14:00"
+    },
+    "voltaredonda": {
+      "codigo": "58305000",
+      "cotasRef": {
+        "atencao": 380,
+        "alerta": 460,
+        "transbordo": 540
+      },
+      "cotasConfirmadas": false,
+      "vazao": 789.9,
+      "cota": 36999,
+      "dataHora": "15/12/2026 15:00"
+    },
+    "barradopirai": {
+      "codigo": "58315000",
+      "cotasRef": {
+        "atencao": 410,
+        "alerta": 490,
+        "transbordo": 570
+      },
+      "cotasConfirmadas": false,
+      "vazao": 723.6,
+      "cota": 35901,
+      "dataHora": "15/12/2026 15:00"
+    }
+  }
+}
