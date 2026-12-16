@@ -1,6 +1,6 @@
 {
   "fonte": "ANA - Telemetria (REDEC 5 - Sul I)",
-  "atualizadoEm": "16/12/2026 03:53",
+  "atualizadoEm": "16/12/2026 04:57",
   "vazaoFunil": null,
   "desvioSantaCeciliaPct": 62,
   "capacidadeBombeamento": 160,
@@ -15,7 +15,8 @@
       "cotasConfirmadas": false,
       "vazao": 498.1,
       "cota": 355,
-      "dataHora": "16/12/2026 03:00"
+      "dataHora": "16/12/2026 03:00",
+      "erro": "falha na consulta: URLError"
     },
     "resende": {
       "codigo": "",
@@ -40,7 +41,8 @@
       "cotasConfirmadas": false,
       "vazao": 724.2,
       "cota": 378,
-      "dataHora": "16/12/2026 03:00"
+      "dataHora": "16/12/2026 03:00",
+      "erro": "falha na consulta: URLError"
     },
     "voltaredonda": {
       "codigo": "58305000",
@@ -52,7 +54,8 @@
       "cotasConfirmadas": false,
       "vazao": 826.1,
       "cota": 37009,
-      "dataHora": "16/12/2026 03:00"
+      "dataHora": "16/12/2026 03:00",
+      "erro": "falha na consulta: URLError"
     },
     "barradopirai": {
       "codigo": "58315000",
@@ -64,7 +67,8 @@
       "cotasConfirmadas": false,
       "vazao": 770.5,
       "cota": 35917,
-      "dataHora": "16/12/2026 03:00"
+      "dataHora": "16/12/2026 03:00",
+      "erro": "falha na consulta: URLError"
     }
   },
   "santaCecilia": {
@@ -73,13 +77,14 @@
       "descricao": "UEL Santa Cecília Saída Túnel (vazão bombeada ao Rio Piraí)",
       "vazao": null,
       "dataHora": null,
-      "erro": "ANA sem vazão nas últimas 24 h"
+      "erro": "falha na consulta: URLError"
     },
     "jusante": {
       "codigo": "58318002",
       "descricao": "UEL Santa Cecília Jusante (vazão que segue no Paraíba do Sul)",
       "vazao": 680.8,
-      "dataHora": "16/12/2026 03:00"
+      "dataHora": "16/12/2026 03:00",
+      "erro": "falha na consulta: URLError"
     }
   }
 }
