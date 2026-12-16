@@ -1,6 +1,6 @@
 {
   "fonte": "ANA - Telemetria (REDEC 5 - Sul I)",
-  "atualizadoEm": "16/12/2026 04:57",
+  "atualizadoEm": "16/12/2026 05:56",
   "vazaoFunil": null,
   "desvioSantaCeciliaPct": 62,
   "capacidadeBombeamento": 160,
@@ -15,8 +15,7 @@
       "cotasConfirmadas": false,
       "vazao": 498.1,
       "cota": 355,
-      "dataHora": "16/12/2026 03:00",
-      "erro": "falha na consulta: URLError"
+      "dataHora": "16/12/2026 05:00"
     },
     "resende": {
       "codigo": "",
@@ -39,10 +38,9 @@
         "transbordo": 510
       },
       "cotasConfirmadas": false,
-      "vazao": 724.2,
-      "cota": 378,
-      "dataHora": "16/12/2026 03:00",
-      "erro": "falha na consulta: URLError"
+      "vazao": 692.6,
+      "cota": 367,
+      "dataHora": "16/12/2026 05:00"
     },
     "voltaredonda": {
       "codigo": "58305000",
@@ -52,10 +50,9 @@
         "transbordo": 540
       },
       "cotasConfirmadas": false,
-      "vazao": 826.1,
-      "cota": 37009,
-      "dataHora": "16/12/2026 03:00",
-      "erro": "falha na consulta: URLError"
+      "vazao": 794.5,
+      "cota": 37000,
+      "dataHora": "16/12/2026 05:00"
     },
     "barradopirai": {
       "codigo": "58315000",
@@ -65,10 +62,9 @@
         "transbordo": 570
       },
       "cotasConfirmadas": false,
-      "vazao": 770.5,
-      "cota": 35917,
-      "dataHora": "16/12/2026 03:00",
-      "erro": "falha na consulta: URLError"
+      "vazao": 773.7,
+      "cota": 35918,
+      "dataHora": "16/12/2026 05:00"
     }
   },
   "santaCecilia": {
@@ -77,14 +73,13 @@
       "descricao": "UEL Santa Cecília Saída Túnel (vazão bombeada ao Rio Piraí)",
       "vazao": null,
       "dataHora": null,
-      "erro": "falha na consulta: URLError"
+      "erro": "ANA sem vazão nas últimas 24 h"
     },
     "jusante": {
       "codigo": "58318002",
       "descricao": "UEL Santa Cecília Jusante (vazão que segue no Paraíba do Sul)",
-      "vazao": 680.8,
-      "dataHora": "16/12/2026 03:00",
-      "erro": "falha na consulta: URLError"
+      "vazao": 675.0,
+      "dataHora": "16/12/2026 05:00"
     }
   }
 }
