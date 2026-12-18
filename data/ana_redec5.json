@@ -1,6 +1,6 @@
 {
   "fonte": "ANA - Telemetria (REDEC 5 - Sul I)",
-  "atualizadoEm": "18/12/2026 06:46",
+  "atualizadoEm": "18/12/2026 07:43",
   "vazaoFunil": null,
   "desvioSantaCeciliaPct": 62,
   "capacidadeBombeamento": 160,
@@ -15,7 +15,8 @@
       "cotasConfirmadas": false,
       "vazao": 392.5,
       "cota": 306,
-      "dataHora": "18/12/2026 05:00"
+      "dataHora": "18/12/2026 05:00",
+      "erro": "falha na consulta: TimeoutError"
     },
     "resende": {
       "codigo": "",
@@ -38,9 +39,9 @@
         "transbordo": 510
       },
       "cotasConfirmadas": false,
-      "vazao": 521.0,
-      "cota": 307,
-      "dataHora": "18/12/2026 05:00"
+      "vazao": 517.5,
+      "cota": 306,
+      "dataHora": "18/12/2026 06:00"
     },
     "voltaredonda": {
       "codigo": "58305000",
@@ -50,9 +51,9 @@
         "transbordo": 540
       },
       "cotasConfirmadas": false,
-      "vazao": 556.5,
-      "cota": 36923,
-      "dataHora": "18/12/2026 05:00"
+      "vazao": 549.0,
+      "cota": 36921,
+      "dataHora": "18/12/2026 07:00"
     },
     "barradopirai": {
       "codigo": "58315000",
@@ -62,9 +63,9 @@
         "transbordo": 570
       },
       "cotasConfirmadas": false,
-      "vazao": 570.3,
-      "cota": 35845,
-      "dataHora": "18/12/2026 05:00"
+      "vazao": 553.9,
+      "cota": 35838,
+      "dataHora": "18/12/2026 07:00"
     }
   },
   "santaCecilia": {
@@ -78,8 +79,8 @@
     "jusante": {
       "codigo": "58318002",
       "descricao": "UEL Santa Cecília Jusante (vazão que segue no Paraíba do Sul)",
-      "vazao": 532.2,
-      "dataHora": "18/12/2026 05:00"
+      "vazao": 530.3,
+      "dataHora": "18/12/2026 07:00"
     }
   }
 }
