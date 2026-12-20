@@ -1,6 +1,6 @@
 {
   "fonte": "ANA - Telemetria (REDEC 5 - Sul I)",
-  "atualizadoEm": "20/12/2026 14:29",
+  "atualizadoEm": "20/12/2026 15:15",
   "vazaoFunil": null,
   "desvioSantaCeciliaPct": 62,
   "capacidadeBombeamento": 160,
@@ -13,10 +13,9 @@
         "transbordo": 400
       },
       "cotasConfirmadas": false,
-      "vazao": 603.9,
-      "cota": 401,
-      "dataHora": "20/12/2026 12:00",
-      "erro": "falha na consulta: URLError"
+      "vazao": 601.0,
+      "cota": 400,
+      "dataHora": "20/12/2026 14:00"
     },
     "resende": {
       "codigo": "",
@@ -39,10 +38,9 @@
         "transbordo": 510
       },
       "cotasConfirmadas": false,
-      "vazao": 703.7,
-      "cota": 371,
-      "dataHora": "20/12/2026 12:00",
-      "erro": "falha na consulta: URLError"
+      "vazao": 707.4,
+      "cota": 372,
+      "dataHora": "20/12/2026 14:00"
     },
     "voltaredonda": {
       "codigo": "58305000",
@@ -52,10 +50,9 @@
         "transbordo": 540
       },
       "cotasConfirmadas": false,
-      "vazao": 734.3,
-      "cota": 36979,
-      "dataHora": "20/12/2026 12:00",
-      "erro": "falha na consulta: URLError"
+      "vazao": 746.6,
+      "cota": 36984,
+      "dataHora": "20/12/2026 14:00"
     },
     "barradopirai": {
       "codigo": "58315000",
@@ -65,10 +62,9 @@
         "transbordo": 570
       },
       "cotasConfirmadas": false,
-      "vazao": 675.5,
-      "cota": 35884,
-      "dataHora": "20/12/2026 12:00",
-      "erro": "falha na consulta: URLError"
+      "vazao": 686.0,
+      "cota": 35888,
+      "dataHora": "20/12/2026 14:00"
     }
   },
   "santaCecilia": {
@@ -77,14 +73,13 @@
       "descricao": "UEL Santa Cecília Saída Túnel (vazão bombeada ao Rio Piraí)",
       "vazao": null,
       "dataHora": null,
-      "erro": "falha na consulta: URLError"
+      "erro": "ANA sem vazão nas últimas 24 h"
     },
     "jusante": {
       "codigo": "58318002",
       "descricao": "UEL Santa Cecília Jusante (vazão que segue no Paraíba do Sul)",
-      "vazao": 601.0,
-      "dataHora": "20/12/2026 12:00",
-      "erro": "falha na consulta: URLError"
+      "vazao": 622.6,
+      "dataHora": "20/12/2026 14:00"
     }
   }
 }
