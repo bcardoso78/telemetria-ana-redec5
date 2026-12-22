@@ -1,6 +1,6 @@
 {
   "fonte": "ANA - Telemetria (REDEC 5 - Sul I)",
-  "atualizadoEm": "21/12/2026 20:36",
+  "atualizadoEm": "21/12/2026 21:10",
   "vazaoFunil": null,
   "desvioSantaCeciliaPct": 62,
   "capacidadeBombeamento": 160,
@@ -52,10 +52,9 @@
         "transbordo": 540
       },
       "cotasConfirmadas": false,
-      "vazao": 763.4,
+      "vazao": 764.0,
       "cota": 36990,
-      "dataHora": "21/12/2026 19:00",
-      "erro": "falha na consulta: TimeoutError"
+      "dataHora": "21/12/2026 20:00"
     },
     "barradopirai": {
       "codigo": "58315000",
