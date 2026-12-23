@@ -1,6 +1,6 @@
 {
   "fonte": "ANA - Telemetria (REDEC 5 - Sul I)",
-  "atualizadoEm": "23/12/2026 14:45",
+  "atualizadoEm": "23/12/2026 15:50",
   "vazaoFunil": null,
   "desvioSantaCeciliaPct": 62,
   "capacidadeBombeamento": 160,
@@ -50,9 +50,9 @@
         "transbordo": 540
       },
       "cotasConfirmadas": false,
-      "vazao": 636.4,
+      "vazao": 664.7,
       "cota": 36950,
-      "dataHora": "23/12/2026 14:00"
+      "dataHora": "23/12/2026 15:00"
     },
     "barradopirai": {
       "codigo": "58315000",
@@ -62,9 +62,9 @@
         "transbordo": 570
       },
       "cotasConfirmadas": false,
-      "vazao": 625.7,
-      "cota": 35866,
-      "dataHora": "23/12/2026 14:00"
+      "vazao": 620.0,
+      "cota": 35863,
+      "dataHora": "23/12/2026 15:00"
     }
   },
   "santaCecilia": {
@@ -78,8 +78,8 @@
     "jusante": {
       "codigo": "58318002",
       "descricao": "UEL Santa Cecília Jusante (vazão que segue no Paraíba do Sul)",
-      "vazao": 581.5,
-      "dataHora": "23/12/2026 14:00"
+      "vazao": 536.4,
+      "dataHora": "23/12/2026 15:00"
     }
   }
 }
