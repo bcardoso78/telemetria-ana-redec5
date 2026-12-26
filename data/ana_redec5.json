@@ -1,6 +1,6 @@
 {
   "fonte": "ANA - Telemetria (REDEC 5 - Sul I)",
-  "atualizadoEm": "26/12/2026 16:36",
+  "atualizadoEm": "26/12/2026 17:06",
   "vazaoFunil": null,
   "desvioSantaCeciliaPct": 62,
   "capacidadeBombeamento": 160,
@@ -15,7 +15,8 @@
       "cotasConfirmadas": false,
       "vazao": 139.4,
       "cota": 171,
-      "dataHora": "26/12/2026 15:00"
+      "dataHora": "26/12/2026 15:00",
+      "erro": "falha na consulta: TimeoutError"
     },
     "resende": {
       "codigo": "",
@@ -40,7 +41,8 @@
       "cotasConfirmadas": false,
       "vazao": 350.4,
       "cota": 242,
-      "dataHora": "26/12/2026 15:00"
+      "dataHora": "26/12/2026 15:00",
+      "erro": "falha na consulta: TimeoutError"
     },
     "voltaredonda": {
       "codigo": "58305000",
