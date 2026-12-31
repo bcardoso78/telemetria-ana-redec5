@@ -1,6 +1,6 @@
 {
   "fonte": "ANA - Telemetria (REDEC 5 - Sul I)",
-  "atualizadoEm": "31/12/2026 07:22",
+  "atualizadoEm": "31/12/2026 08:18",
   "vazaoFunil": null,
   "desvioSantaCeciliaPct": 62,
   "capacidadeBombeamento": 160,
@@ -13,9 +13,9 @@
         "transbordo": 400
       },
       "cotasConfirmadas": false,
-      "vazao": 379.5,
-      "cota": 300,
-      "dataHora": "31/12/2026 06:00"
+      "vazao": 374.3,
+      "cota": 297,
+      "dataHora": "31/12/2026 07:00"
     },
     "resende": {
       "codigo": "",
@@ -38,9 +38,9 @@
         "transbordo": 510
       },
       "cotasConfirmadas": false,
-      "vazao": 385.0,
-      "cota": 256,
-      "dataHora": "31/12/2026 06:00"
+      "vazao": 393.0,
+      "cota": 259,
+      "dataHora": "31/12/2026 07:00"
     },
     "voltaredonda": {
       "codigo": "58305000",
@@ -50,9 +50,9 @@
         "transbordo": 540
       },
       "cotasConfirmadas": false,
-      "vazao": 304.6,
-      "cota": 36820,
-      "dataHora": "31/12/2026 06:00"
+      "vazao": 309.8,
+      "cota": 36822,
+      "dataHora": "31/12/2026 07:00"
     },
     "barradopirai": {
       "codigo": "58315000",
@@ -62,10 +62,9 @@
         "transbordo": 570
       },
       "cotasConfirmadas": false,
-      "vazao": 310.7,
-      "cota": 35736,
-      "dataHora": "31/12/2026 05:00",
-      "erro": "falha na consulta: TimeoutError"
+      "vazao": 337.6,
+      "cota": 35749,
+      "dataHora": "31/12/2026 07:00"
     }
   },
   "santaCecilia": {
@@ -74,14 +73,13 @@
       "descricao": "UEL Santa Cecília Saída Túnel (vazão bombeada ao Rio Piraí)",
       "vazao": null,
       "dataHora": null,
-      "erro": "falha na consulta: TimeoutError"
+      "erro": "ANA sem vazão nas últimas 24 h"
     },
     "jusante": {
       "codigo": "58318002",
       "descricao": "UEL Santa Cecília Jusante (vazão que segue no Paraíba do Sul)",
-      "vazao": 146.1,
-      "dataHora": "31/12/2026 05:00",
-      "erro": "falha na consulta: TimeoutError"
+      "vazao": 204.4,
+      "dataHora": "31/12/2026 07:00"
     }
   }
 }
